@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Policies | Book My Tree</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #143620;
+            --mango: #FF6B35;
+            --sun: #FFD60A;
+            --cream: #FFFDF5;
+            --white: #FFFFFF;
+            --text: #333333;
+            --border: #EAEAEA;
+            --trans: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; }
+
+        nav { position: sticky; top: 0; z-index: 900; padding: 20px 5vw; display: flex; justify-content: space-between; align-items: center; background: rgba(253, 251, 247, 0.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+        .logo { font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 900; color: var(--green); text-decoration: none; display: flex; align-items: center; gap: 8px; letter-spacing: -0.02em;}
+        .logo span { background: var(--sun); color: var(--green); padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 800;}
+        .nav-links { display: flex; gap: 25px; align-items: center; }
+        .nav-links a { color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: var(--trans); }
+        .nav-links a:hover { color: var(--mango); }
+        .btn-join { background: var(--green); color: var(--white) !important; padding: 10px 22px; border-radius: 100px; font-weight: 700; transition: var(--trans); display: inline-block; text-decoration: none; font-size: 0.9rem;}
+        .btn-join:hover { background: var(--mango); }
+
+        /* LAYOUT */
+        .policies-wrapper { display: grid; grid-template-columns: 240px 1fr; gap: 50px; max-width: 1100px; margin: 60px auto 100px; padding: 0 5%; }
+
+        /* SIDEBAR */
+        .policy-sidebar { position: sticky; top: 100px; height: fit-content; }
+        .sidebar-title { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); opacity: 0.4; margin-bottom: 16px; }
+        .sidebar-link { display: block; padding: 10px 14px; border-radius: 10px; text-decoration: none; font-size: 0.9rem; font-weight: 600; color: var(--text); opacity: 0.7; transition: var(--trans); margin-bottom: 4px; }
+        .sidebar-link:hover { background: var(--white); color: var(--green); opacity: 1; }
+        .sidebar-link.active { background: var(--sun); color: var(--green); opacity: 1; }
+
+        /* POLICY CONTENT */
+        .policy-content { }
+        .policy-section { background: var(--white); border-radius: 28px; padding: 50px; border: 2px solid var(--border); margin-bottom: 30px; scroll-margin-top: 100px; }
+        .policy-section:hover { border-color: rgba(255,214,10,0.4); }
+        
+        .policy-title { font-size: 2.2rem; font-weight: 900; color: var(--green); margin-bottom: 6px; letter-spacing: -0.02em; }
+        .policy-updated { font-size: 0.82rem; font-weight: 600; color: var(--text); opacity: 0.4; margin-bottom: 30px; padding-bottom: 25px; border-bottom: 2px solid var(--border); }
+
+        .policy-section h2 { font-size: 1.2rem; font-weight: 800; color: var(--green); margin-top: 30px; margin-bottom: 12px; }
+        .policy-section p { font-size: 0.97rem; color: var(--text); line-height: 1.75; margin-bottom: 14px; opacity: 0.8; font-weight: 500; }
+        .policy-section ul { padding-left: 22px; margin-bottom: 14px; }
+        .policy-section ul li { font-size: 0.97rem; color: var(--text); line-height: 1.7; margin-bottom: 8px; opacity: 0.8; font-weight: 500; }
+        .policy-section strong { color: var(--green); font-weight: 700; opacity: 1; }
+
+        /* PLAN TABLE */
+        .plan-table { width: 100%; border-collapse: collapse; margin: 20px 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+        .plan-table th { background: var(--green); color: var(--sun); font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 14px 18px; text-align: left; }
+        .plan-table td { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 0.92rem; font-weight: 500; color: var(--text); }
+        .plan-table tr:last-child td { border-bottom: none; }
+        .plan-table tr:nth-child(even) td { background: var(--cream); }
+
+        /* TRANSPORT TABLE */
+        .transport-table { width: 100%; border-collapse: collapse; margin: 20px 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+        .transport-table th { background: var(--green); color: var(--sun); font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 800; padding: 14px 18px; text-align: left; }
+        .transport-table td { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 0.92rem; font-weight: 500; }
+        .transport-table tr:last-child td { border-bottom: none; }
+        .transport-table tr:nth-child(even) td { background: var(--cream); }
+        .included { color: #3A7D44; font-weight: 700; }
+
+        .info-box { background: rgba(255,214,10,0.1); border: 2px solid rgba(255,214,10,0.3); border-radius: 14px; padding: 18px 22px; margin: 20px 0; font-size: 0.92rem; font-weight: 500; color: var(--text); line-height: 1.6; }
+
+        footer { background: var(--green); padding: 80px 5vw 40px; color: var(--white); border-top: 8px solid var(--sun);}
+        .f-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 40px; }
+        .f-brand { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 900; margin-bottom: 20px; display: block;}
+        .f-brand span { color: var(--sun); }
+        .f-desc { font-size: 1.05rem; line-height: 1.6; color: rgba(255,255,255,0.7); font-weight: 500;}
+        .f-ph { font-size: 1.1rem; font-weight: 800; color: var(--mango); margin-top: 20px;}
+        .f-col h5 { font-size: 0.9rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sun); margin-bottom: 24px; }
+        .f-col a { display: block; color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 500; margin-bottom: 16px; transition: var(--trans); }
+        .f-col a:hover { color: var(--white); transform: translateX(5px); }
+        .f-bot { max-width: 1200px; margin: 0 auto; text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.5); font-weight: 500; }
+
+        @media (max-width: 900px) {
+            .policies-wrapper { grid-template-columns: 1fr; }
+            .policy-sidebar { display: none; }
+            .policy-section { padding: 30px 25px; }
+            .f-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">Book My <span>Tree</span></a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="plans.html">Plans</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <a href="pick-your-tree.html" class="btn-join">Reserve 🥭</a>
+    </nav>
+
+    <div class="policies-wrapper">
+        <!-- SIDEBAR NAV -->
+        <aside class="policy-sidebar">
+            <div class="sidebar-title">Policies</div>
+            <a href="#terms" class="sidebar-link active">Terms & Conditions</a>
+            <a href="#privacy" class="sidebar-link">Privacy Policy</a>
+            <a href="#shipping" class="sidebar-link">Shipping & Delivery</a>
+            <a href="#refund" class="sidebar-link">Cancellation & Refund</a>
+        </aside>
+
+        <!-- CONTENT -->
+        <div class="policy-content">
+
+            <!-- TERMS -->
+            <div class="policy-section" id="terms">
+                <div class="policy-title">Terms & Conditions</div>
+                <div class="policy-updated">Last updated: April 2026</div>
+
+                <p>These Terms & Conditions govern your use of the Book My Tree platform, operated by Book My Tree. Website: <strong>www.bookmytree.in</strong> · Phone: <strong>+91 98339 65651</strong></p>
+                <p>By using this website or placing a booking, you agree to these Terms in full.</p>
+
+                <h2>1. Nature of Service</h2>
+                <p>Book My Tree is a tree leasing and seasonal produce experience programme. Customers lease a fruit-bearing Alphonso mango tree at our Valsad farm for the duration of their chosen plan. The service includes:</p>
+                <ul>
+                    <li>Alphonso mango yield as per plan guarantee</li>
+                    <li>A personalised nameplate on your assigned tree</li>
+                    <li>A digital lease certificate</li>
+                    <li>Periodic photo and video updates of your tree every 10 days</li>
+                    <li>Harvest and delivery to your Mumbai address</li>
+                    <li>Backup tree support if yield falls below the minimum guarantee</li>
+                    <li>Natural farming — no carbide or artificial ripening agents used</li>
+                </ul>
+                <p>Leasing a tree does not confer any rights over the land or permanent ownership of the tree.</p>
+
+                <h2>2. Eligibility</h2>
+                <p>You must be at least 18 years of age and legally competent to enter into a contract under Indian law. The service is available only to customers with a delivery address in Mumbai or nearby areas.</p>
+
+                <h2>3. Plan Details & Pricing</h2>
+                <table class="plan-table">
+                    <thead><tr><th>Plan</th><th>Price</th><th>Est. Yield</th><th>Est. Weight</th><th>Min. Guaranteed</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Base (1-Year)</strong></td><td>₹21,000</td><td>20–25 dozen</td><td>~100 kg</td><td>100 kg</td></tr>
+                        <tr><td><strong>Standard (3-Year)</strong></td><td>₹25,000</td><td>55 dozen/yr</td><td>~220 kg/yr</td><td>220 kg/yr + transport*</td></tr>
+                        <tr><td><strong>Max (10-Year)</strong></td><td>₹35,000</td><td>280 dozen/yr</td><td>~1,120 kg/yr</td><td>1,120 kg/yr + transport*</td></tr>
+                        <tr><td><strong>Corporate Bundle</strong></td><td>Custom pricing</td><td>10+ trees min.</td><td>Negotiable</td><td>Negotiable</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box">* Transport charges are additional from Year 2 onwards as per the plan. All package details, prices, and inclusions are subject to change prior to purchase.</div>
+
+                <h2>4. Transport Charges</h2>
+                <p>Year 1 transport is included in the plan price for all plans. From Year 2 onwards, an additional annual transport charge applies:</p>
+                <table class="transport-table">
+                    <thead><tr><th>Year</th><th>Standard Plan</th><th>Max Plan</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Year 1</strong></td><td class="included">✓ Included</td><td class="included">✓ Included</td></tr>
+                        <tr><td><strong>Year 2</strong></td><td>+ ₹150 additional</td><td>+ ₹150 additional</td></tr>
+                        <tr><td><strong>Year 3 onwards</strong></td><td>+ ₹180 additional/yr</td><td>+ ₹180 additional/yr</td></tr>
+                    </tbody>
+                </table>
+                <p>Transport charges are billed at the start of each new season and must be paid to confirm delivery for that year.</p>
+
+                <h2>5. Booking & Allocation</h2>
+                <ul>
+                    <li>A booking is confirmed only upon receipt of full payment</li>
+                    <li>Tree assignment is made based on availability after payment is processed</li>
+                    <li>A digital Memorandum of Understanding (MoU) is presented and accepted at checkout; this document is binding</li>
+                    <li>The customer will receive updates, farm visuals, and delivery timelines through their registered dashboard</li>
+                </ul>
+
+                <h2>6. Lease Duration</h2>
+                <ul>
+                    <li><strong>Base Plan:</strong> One mango season (approximately November to June)</li>
+                    <li><strong>Standard Plan:</strong> Three consecutive mango seasons</li>
+                    <li><strong>Max Plan:</strong> Ten consecutive mango seasons</li>
+                </ul>
+                <p>Actual season dates may vary due to weather conditions, regional factors, or agricultural variables.</p>
+
+                <h2>7. Service Provider Responsibilities</h2>
+                <p>Book My Tree will assign a healthy, fruit-bearing tree, install a personalised nameplate, carry out regular farm maintenance and care, share periodic photo and video updates, arrange harvest and dispatch to Mumbai, provide backup produce if yield falls short, and arrange a farm guide for in-person orchard visits.</p>
+
+                <h2>8. Customer Responsibilities</h2>
+                <p>You agree to provide accurate personal and delivery details, complete payment in full at booking, acknowledge that agricultural output is subject to natural variation, accept timeline adjustments caused by weather or logistics, and give at least 7 days advance notice before visiting your tree at the farm.</p>
+
+                <h2>9. Produce Rights</h2>
+                <p>Customers receive exclusive, symbolic rights to the produce of their assigned tree for the duration of the lease. No rights to the land, the physical tree, or any permanent asset are granted.</p>
+
+                <h2>10. Payment Terms</h2>
+                <p>All payments are processed securely through a certified payment gateway. Plan fees include farm maintenance, tree management, backup tree support, and first-year delivery. Multi-year plans require annual transport charge top-ups from Year 2.</p>
+
+                <h2>11. Limitation of Liability</h2>
+                <p>Book My Tree shall not be held liable for yield shortfalls, delays, or losses arising from natural weather events, pest attacks, drought, flooding, or other circumstances beyond our control. In the event of a total crop failure due to a natural calamity or force majeure, customers will receive a full refund for that season — no questions asked.</p>
+
+                <h2>12. Dispute Resolution</h2>
+                <p>All disputes are governed by applicable Indian law. Arbitration, if required, will be conducted in Mumbai in English. Customers are required to provide a clear, unboxing video as primary evidence for any quality-related dispute.</p>
+
+                <h2>13. Contact</h2>
+                <p><strong>Phone:</strong> +91 98339 65651 (Rinku Shah) · <strong>Website:</strong> www.bookmytree.in</p>
+            </div>
+
+            <!-- PRIVACY -->
+            <div class="policy-section" id="privacy">
+                <div class="policy-title">Privacy Policy</div>
+                <div class="policy-updated">Last updated: April 2026</div>
+                <p>This Privacy Policy describes how Book My Tree collects, uses, and protects the personal information of its customers.</p>
+
+                <h2>1. Information We Collect</h2>
+                <ul>
+                    <li>Full name, phone number, email address, and delivery address</li>
+                    <li>Lease plan selected and booking details</li>
+                    <li>Payment reference information (card or UPI data is processed by our payment gateway — we do not store it)</li>
+                    <li>Farm visuals and updates linked to your leased tree</li>
+                    <li>Website usage data including IP address, device type, and browser information</li>
+                </ul>
+
+                <h2>2. How We Use Your Information</h2>
+                <p>We use your information to process and confirm tree lease bookings, assign and manage your leased tree, send periodic farm updates and harvest notifications, coordinate delivery to your Mumbai address, respond to enquiries, improve the platform, and comply with applicable legal obligations. We do not sell, rent, or trade your personal data to third parties.</p>
+
+                <h2>3. Data Sharing</h2>
+                <p>Your data may be shared with payment gateway partners, logistics and courier partners for mango delivery, farm and agronomy teams for tree maintenance and harvest, and legal or regulatory authorities when required by law.</p>
+
+                <h2>4. Cookies</h2>
+                <p>We use cookies to manage login sessions, analyse website performance, and enhance your browsing experience. You may configure your browser to decline cookies, though some features of the site may be affected.</p>
+
+                <h2>5. Data Security</h2>
+                <p>We implement industry-standard security measures to protect your data. However, no digital system is completely immune to risk, and we cannot guarantee absolute security.</p>
+
+                <h2>6. Your Rights</h2>
+                <p>You may request access to your personal data, correction of inaccurate information, deletion of your data (subject to legal and contractual obligations), and opt-out from marketing and promotional communications.</p>
+
+                <h2>7. Age Restriction</h2>
+                <p>This service is intended for individuals aged 18 and above only.</p>
+
+                <h2>8. Contact</h2>
+                <p><strong>Phone:</strong> +91 98339 65651 (Rinku Shah) · <strong>Website:</strong> www.bookmytree.in</p>
+            </div>
+
+            <!-- SHIPPING -->
+            <div class="policy-section" id="shipping">
+                <div class="policy-title">Shipping & Delivery Policy</div>
+                <div class="policy-updated">Last updated: April 2026</div>
+                <p>This policy applies to the delivery of harvested mango produce and any physical items (certificates, nameplates, kits) included in your chosen plan.</p>
+
+                <h2>1. Delivery Area</h2>
+                <p>Book My Tree delivers exclusively within <strong>Mumbai and nearby regions.</strong> Customers outside this service area are not eligible to place bookings. Certain remote localities within the service area may incur additional delivery charges, which will be communicated at checkout.</p>
+
+                <h2>2. Delivery Timeline</h2>
+                <ul>
+                    <li>The mango harvest season typically runs between <strong>March and June</strong>, subject to weather and farm conditions</li>
+                    <li>Produce is packed and dispatched within <strong>2–5 days of harvest</strong></li>
+                    <li>Delivery to Mumbai addresses is expected within <strong>1–3 working days of dispatch</strong></li>
+                    <li>Delays may occur due to extreme weather, courier disruptions, or unforeseen agricultural events</li>
+                </ul>
+
+                <h2>3. Delivery Process</h2>
+                <ul>
+                    <li>You will receive a dispatch notification with tracking details once your order is shipped</li>
+                    <li>As mangoes are perishable, delivery must be accepted during the first attempt</li>
+                    <li>If a delivery attempt fails due to the customer's unavailability, Book My Tree cannot be held responsible for spoilage or deterioration</li>
+                </ul>
+
+                <h2>4. Damaged or Tampered Shipments</h2>
+                <p>If you receive a shipment that appears damaged or tampered, photograph or video-record the package before opening it and email us within 24 hours with supporting visuals. We will evaluate the claim and arrange a replacement or partial compensation based on the situation and courier policies.</p>
+
+                <h2>5. Force Majeure</h2>
+                <p>Book My Tree is not liable for delays or delivery failures caused by floods, drought, strikes, transport disruptions, or other events beyond our reasonable control.</p>
+
+                <h2>6. Contact for Delivery Issues</h2>
+                <p><strong>Phone:</strong> +91 98339 65651 (Rinku Shah) · <strong>Website:</strong> www.bookmytree.in</p>
+            </div>
+
+            <!-- REFUND -->
+            <div class="policy-section" id="refund">
+                <div class="policy-title">Cancellation & Refund Policy</div>
+                <div class="policy-updated">Last updated: April 2026</div>
+
+                <h2>1. Cancellations by the Customer</h2>
+                <ul>
+                    <li>Cancellations are accepted within <strong>7 days of booking</strong>, provided a tree has not yet been allocated to you</li>
+                    <li>Refunds in such cases will be processed after deducting applicable payment gateway charges</li>
+                    <li>Once a tree has been allocated and farm operations have commenced for your lease, <strong>no refund will be issued</strong></li>
+                </ul>
+
+                <h2>2. Cancellations by Book My Tree</h2>
+                <p>We may cancel a booking in the event of unavailability of suitable trees, unforeseen farm-side disruptions, or operational constraints beyond our control. In such cases, the customer will receive either a full refund or, where possible, an allocation to an alternate suitable tree.</p>
+
+                <h2>3. No Refund After Allocation</h2>
+                <p>As this is a seasonal agricultural experience involving real trees, once farm operations have begun for your leased tree — including maintenance, identification, and planning — refunds are not possible. This applies regardless of whether the mango season has started.</p>
+
+                <h2>4. Annual Transport Charges</h2>
+                <p>Annual transport top-up charges (from Year 2 onwards) are <strong>non-refundable</strong> once the dispatch for that year has been initiated.</p>
+
+                <h2>5. Failed or Duplicate Payments</h2>
+                <p>Refunds for failed or duplicate transactions will be coordinated with our payment gateway partner. These are typically resolved within 5–7 working days.</p>
+
+                <h2>6. Refund Timelines</h2>
+                <p>Approved refunds are credited to the original payment method within <strong>7–10 working days</strong>, subject to bank and payment gateway processing times.</p>
+
+                <h2>7. Natural Calamity</h2>
+                <p>In the exceptional event of a total crop failure due to a natural calamity or force majeure, customers will receive a full refund for that season — no questions asked.</p>
+
+                <h2>8. Contact</h2>
+                <p><strong>Phone:</strong> +91 98339 65651 (Rinku Shah) · <strong>Website:</strong> www.bookmytree.in</p>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="f-grid">
+            <div>
+                <span class="f-brand">Book My <span>Tree.</span></span>
+                <p class="f-desc">India's first mango tree adoption platform. Organic orchards in Valsad, Gujarat. Serving Mumbai and nearby regions.</p>
+                <div class="f-ph">📞 +91 98339 65651</div>
+            </div>
+            <div class="f-col">
+                <h5>Explore</h5>
+                <a href="index.html">Home</a>
+                <a href="pick-your-tree.html">The Orchards</a>
+                <a href="plans.html">Plans & Pricing</a>
+                <a href="shop.html">Mango Shop</a>
+                <a href="blog.html">Blog</a>
+            </div>
+            <div class="f-col">
+                <h5>Legal</h5>
+                <a href="policies.html#terms">Terms of Service</a>
+                <a href="policies.html#privacy">Privacy Policy</a>
+                <a href="policies.html#shipping">Shipping Policy</a>
+                <a href="policies.html#refund">Refunds</a>
+            </div>
+            <div class="f-col">
+                <h5>Connect</h5>
+                <a href="about.html">Our Story</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="#">Farm Visits</a>
+                <a href="#">2026 Harvest</a>
+            </div>
+        </div>
+        <div class="f-bot">© 2026 Book My Tree. All Rights Reserved. · Farms in Valsad, Gujarat · Serving Mumbai & Nearby Regions</div>
+    </footer>
+
+    <script>
+        // Active sidebar tracking
+        const sections = document.querySelectorAll('.policy-section');
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) current = s.id; });
+            sidebarLinks.forEach(l => { l.classList.remove('active'); if (l.getAttribute('href') === '#' + current) l.classList.add('active'); });
+        });
+    </script>
+</body>
+</html>

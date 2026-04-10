@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From the Orchard — Blog | Book My Tree</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --green: #143620;
+            --mango: #FF6B35;
+            --sun: #FFD60A;
+            --cream: #FFFDF5;
+            --white: #FFFFFF;
+            --text: #333333;
+            --border: #EAEAEA;
+            --trans: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; }
+
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; padding: 20px 5vw; display: flex; justify-content: space-between; align-items: center; background: rgba(253, 251, 247, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); transition: var(--trans); }
+        .logo { font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 900; color: var(--green); text-decoration: none; display: flex; align-items: center; gap: 8px; letter-spacing: -0.02em;}
+        .logo span { background: var(--sun); color: var(--green); padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 800;}
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: var(--trans); }
+        .nav-links a:hover { color: var(--mango); }
+        .btn-join { background: var(--green); color: var(--white) !important; padding: 12px 28px; border-radius: 100px; font-weight: 700; transition: var(--trans); display: inline-block; text-decoration: none;}
+        .btn-join:hover { background: var(--mango); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255, 107, 53, 0.25);}
+
+        /* HEADER */
+        .page-header { padding: 160px 5% 70px; text-align: center; max-width: 800px; margin: 0 auto; }
+        .section-tag { display: inline-block; background: var(--sun); color: var(--green); font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 16px; border-radius: 100px; margin-bottom: 24px; }
+        .page-header h1 { font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 20px; color: var(--green); letter-spacing: -0.02em;}
+        .page-header p { font-size: 1.15rem; color: var(--text); font-weight: 500; line-height: 1.6; opacity: 0.75; }
+
+        /* FEATURED POST */
+        .featured-section { padding: 0 5% 80px; max-width: 1200px; margin: 0 auto; }
+        .featured-card { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; background: var(--white); border-radius: 40px; overflow: hidden; border: 2px solid var(--border); transition: var(--trans); }
+        .featured-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.08); border-color: var(--sun); }
+        .featured-img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; display: block; }
+        .featured-body { padding: 50px 45px; display: flex; flex-direction: column; justify-content: center; }
+        .post-tag { display: inline-block; background: rgba(255,214,10,0.2); color: var(--green); font-size: 0.75rem; font-weight: 800; padding: 5px 12px; border-radius: 100px; margin-bottom: 18px; }
+        .featured-body h2 { font-size: 2.2rem; font-weight: 900; color: var(--green); margin-bottom: 16px; line-height: 1.2; letter-spacing: -0.02em; }
+        .featured-body p { font-size: 1rem; color: var(--text); opacity: 0.75; line-height: 1.7; font-weight: 500; margin-bottom: 25px; }
+        .post-meta { font-size: 0.85rem; color: var(--text); opacity: 0.5; font-weight: 600; margin-bottom: 25px; }
+        .btn-read { display: inline-block; background: var(--green); color: var(--white); padding: 14px 28px; border-radius: 100px; font-family: 'Outfit', sans-serif; font-weight: 800; text-decoration: none; transition: var(--trans); font-size: 0.95rem; }
+        .btn-read:hover { background: var(--mango); transform: translateY(-2px); }
+
+        /* BLOG GRID */
+        .blog-section { padding: 0 5% 100px; max-width: 1200px; margin: 0 auto; }
+        .blog-section-header { margin-bottom: 40px; }
+        .blog-section-header h2 { font-size: 2rem; font-weight: 900; color: var(--green); }
+        .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .blog-card { background: var(--white); border-radius: 28px; overflow: hidden; border: 2px solid var(--border); transition: var(--trans); }
+        .blog-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.07); border-color: var(--sun); }
+        .blog-card-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+        .blog-card-body { padding: 28px 25px; }
+        .blog-card-body .post-tag { margin-bottom: 12px; }
+        .blog-card-body h3 { font-size: 1.3rem; font-weight: 800; color: var(--green); margin-bottom: 10px; line-height: 1.3; }
+        .blog-card-body p { font-size: 0.9rem; color: var(--text); opacity: 0.7; line-height: 1.6; font-weight: 500; margin-bottom: 20px; }
+        .blog-card-footer { display: flex; justify-content: space-between; align-items: center; }
+        .blog-date { font-size: 0.8rem; font-weight: 600; color: var(--text); opacity: 0.4; }
+        .read-link { color: var(--mango); font-size: 0.85rem; font-weight: 700; text-decoration: none; transition: var(--trans); }
+        .read-link:hover { gap: 8px; }
+
+        /* NEWSLETTER */
+        .newsletter-section { background: var(--green); padding: 80px 5%; }
+        .newsletter-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+        .newsletter-inner h2 { font-size: 2.5rem; font-weight: 900; color: var(--sun); margin-bottom: 16px; letter-spacing: -0.02em; }
+        .newsletter-inner p { font-size: 1.05rem; color: rgba(255,255,255,0.8); font-weight: 500; margin-bottom: 35px; line-height: 1.6; }
+        .newsletter-form { display: flex; gap: 12px; max-width: 500px; margin: 0 auto; }
+        .newsletter-form input { flex: 1; padding: 16px 20px; border: 2px solid rgba(255,255,255,0.2); border-radius: 100px; background: rgba(255,255,255,0.08); color: white; font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 500; }
+        .newsletter-form input::placeholder { color: rgba(255,255,255,0.4); }
+        .newsletter-form input:focus { outline: none; border-color: var(--sun); }
+        .newsletter-form button { background: var(--sun); color: var(--green); padding: 16px 28px; border: none; border-radius: 100px; font-family: 'Outfit', sans-serif; font-weight: 800; cursor: pointer; transition: var(--trans); font-size: 0.95rem; white-space: nowrap; }
+        .newsletter-form button:hover { background: var(--mango); color: white; }
+
+        /* FOOTER */
+        footer { background: var(--green); padding: 80px 5vw 40px; color: var(--white); border-top: 8px solid var(--sun);}
+        .f-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 40px; }
+        .f-brand { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 900; margin-bottom: 20px; display: block;}
+        .f-brand span { color: var(--sun); }
+        .f-desc { font-size: 1.05rem; line-height: 1.6; color: rgba(255,255,255,0.7); font-weight: 500;}
+        .f-ph { font-size: 1.1rem; font-weight: 800; color: var(--mango); margin-top: 20px;}
+        .f-col h5 { font-size: 0.9rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sun); margin-bottom: 24px; }
+        .f-col a { display: block; color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 500; margin-bottom: 16px; transition: var(--trans); }
+        .f-col a:hover { color: var(--white); transform: translateX(5px); }
+        .f-bot { max-width: 1200px; margin: 0 auto; text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.5); font-weight: 500; }
+
+        .anim-up { opacity: 0; transform: translateY(40px); }
+
+        @media (max-width: 900px) {
+            .featured-card { grid-template-columns: 1fr; }
+            .featured-img { min-height: 280px; }
+            .blog-grid { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+            .f-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="nav">
+        <a href="index.html" class="logo">Book My <span>Tree</span></a>
+        <div class="nav-links">
+            <a href="plans.html">Plans & Pricing</a>
+            <a href="shop.html">Mango Shop</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <a href="pick-your-tree.html" class="btn-join">Reserve 🥭</a>
+    </nav>
+
+    <header class="page-header">
+        <div class="section-tag anim-up">From the Orchard</div>
+        <h1 class="anim-up">Stories from the Farm</h1>
+        <p class="anim-up">Insights, updates, and everything you need to know about the Alphonso mango, sustainable farming in Valsad, and making the most of your harvest.</p>
+    </header>
+
+    <!-- FEATURED -->
+    <div class="featured-section">
+        <div class="featured-card anim-up">
+            <img src="https://images.unsplash.com/photo-1600010896089-fdc2420485eb?q=80&w=1200&auto=format&fit=crop" alt="Valsad Alphonso" class="featured-img">
+            <div class="featured-body">
+                <div class="post-tag">🌿 Farm Stories</div>
+                <h2>What Makes Valsad Alphonso Mangoes Unlike Any Other</h2>
+                <p>The Valsad belt of South Gujarat has been the quiet home of some of India's finest Alphonso mangoes. Coastal humidity, black cotton soil, and the right summer heat — together they create a mango unlike anything you'll find in a supermarket.</p>
+                <div class="post-meta">April 5, 2026 · 6 min read</div>
+                <a href="#" class="btn-read">Read the Story →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BLOG GRID -->
+    <section class="blog-section">
+        <div class="blog-section-header anim-up">
+            <h2>Latest from the Orchard</h2>
+        </div>
+        <div class="blog-grid">
+            <div class="blog-card anim-up">
+                <img src="https://res.cloudinary.com/dozcviag7/image/upload/v1774857272/WhatsApp_Image_2026-03-30_at_1.24.06_PM_s4zerz.jpg" alt="Tree Leasing Guide" class="blog-card-img">
+                <div class="blog-card-body">
+                    <div class="post-tag">🌳 Tree Leasing</div>
+                    <h3>Your Tree, Your Season: A First-Timer's Guide to Tree Leasing</h3>
+                    <p>Everything you need to know before booking your first tree — from choosing a plan to receiving your very first harvest at the door.</p>
+                    <div class="blog-card-footer">
+                        <span class="blog-date">March 28, 2026</span>
+                        <a href="#" class="read-link">Read More →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="blog-card anim-up">
+                <img src="https://res.cloudinary.com/dozcviag7/image/upload/v1774858937/WhatsApp_Image_2026-03-30_at_1.51.58_PM_uveerh.jpg" alt="Mango Journey" class="blog-card-img">
+                <div class="blog-card-body">
+                    <div class="post-tag">📦 Harvest</div>
+                    <h3>From Blossom to Box: The Journey of a Mango</h3>
+                    <p>Follow a single Alphonso mango from the first flower bud in January all the way to the box that lands at your Mumbai doorstep in May.</p>
+                    <div class="blog-card-footer">
+                        <span class="blog-date">March 15, 2026</span>
+                        <a href="#" class="read-link">Read More →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="blog-card anim-up">
+                <img src="https://res.cloudinary.com/dozcviag7/image/upload/v1774859266/WhatsApp_Image_2026-03-30_at_1.57.22_PM_zd0bbd.jpg" alt="No Carbide" class="blog-card-img">
+                <div class="blog-card-body">
+                    <div class="post-tag">🚫 No Chemicals</div>
+                    <h3>Why We Never Use Carbide — And Why It Matters</h3>
+                    <p>Calcium carbide is the dirty secret of India's mango trade. Here's why we made a firm decision never to use it, and what it means for the flavour on your plate.</p>
+                    <div class="blog-card-footer">
+                        <span class="blog-date">Feb 20, 2026</span>
+                        <a href="#" class="read-link">Read More →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="blog-card anim-up">
+                <img src="https://images.unsplash.com/photo-1591073113125-e46713c829ed?q=80&w=800&auto=format&fit=crop" alt="Store Mangoes" class="blog-card-img">
+                <div class="blog-card-body">
+                    <div class="post-tag">🏠 At Home</div>
+                    <h3>How to Store and Ripen Your Alphonso Mangoes at Home</h3>
+                    <p>Your harvest has arrived. Here's exactly how to store them, ripen them to perfection, and get the most out of every last one.</p>
+                    <div class="blog-card-footer">
+                        <span class="blog-date">Feb 5, 2026</span>
+                        <a href="#" class="read-link">Read More →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="blog-card anim-up">
+                <img src="https://images.unsplash.com/photo-1600010896089-fdc2420485eb?q=80&w=800&auto=format&fit=crop" alt="10 Year Tree" class="blog-card-img">
+                <div class="blog-card-body">
+                    <div class="post-tag">🌳 Long-Term</div>
+                    <h3>The 10-Year Tree: Planning a Decade of Harvests</h3>
+                    <p>What does it really mean to lease a tree for ten years? From yield planning to gifting to legacy — a guide for serious mango enthusiasts.</p>
+                    <div class="blog-card-footer">
+                        <span class="blog-date">Jan 18, 2026</span>
+                        <a href="#" class="read-link">Read More →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="blog-card anim-up">
+                <img src="https://res.cloudinary.com/dozcviag7/image/upload/v1774857272/WhatsApp_Image_2026-03-30_at_1.24.06_PM_s4zerz.jpg" alt="Farm Visits" class="blog-card-img">
+                <div class="blog-card-body">
+                    <div class="post-tag">🚗 Farm Life</div>
+                    <h3>Visiting Your Tree: A Guide to Farm Visits in Valsad</h3>
+                    <p>Book your farm visit and come meet your tree in person. Here's what to expect, how to book, and the best time of year to make the trip.</p>
+                    <div class="blog-card-footer">
+                        <span class="blog-date">Jan 2, 2026</span>
+                        <a href="#" class="read-link">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter-section">
+        <div class="newsletter-inner anim-up">
+            <div class="section-tag" style="background: rgba(255,214,10,0.15); color: var(--sun);">Stay in the Loop</div>
+            <h2>Get Seasonal Updates from the Farm</h2>
+            <p>Join our mailing list for orchard journals, harvest updates, and early access to tree reservations each season.</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Your email address">
+                <button>Subscribe →</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="f-grid">
+            <div>
+                <span class="f-brand">Book My <span>Tree.</span></span>
+                <p class="f-desc">India's first mango tree adoption platform. Organic orchards in Valsad, Gujarat. Serving Mumbai and nearby regions.</p>
+                <div class="f-ph">📞 +91 98339 65651</div>
+            </div>
+            <div class="f-col">
+                <h5>Explore</h5>
+                <a href="index.html">Home</a>
+                <a href="pick-your-tree.html">The Orchards</a>
+                <a href="plans.html">Plans & Pricing</a>
+                <a href="shop.html">Mango Shop</a>
+                <a href="blog.html">Blog</a>
+            </div>
+            <div class="f-col">
+                <h5>Legal</h5>
+                <a href="policies.html#terms">Terms of Service</a>
+                <a href="policies.html#privacy">Privacy Policy</a>
+                <a href="policies.html#shipping">Shipping Policy</a>
+                <a href="policies.html#refund">Refunds</a>
+            </div>
+            <div class="f-col">
+                <h5>Connect</h5>
+                <a href="about.html">Our Story</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="#">Farm Visits</a>
+                <a href="#">2026 Harvest</a>
+            </div>
+        </div>
+        <div class="f-bot">© 2026 Book My Tree. All Rights Reserved. · Farms in Valsad, Gujarat · Serving Mumbai & Nearby Regions</div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        document.querySelectorAll('.anim-up').forEach(el => {
+            gsap.to(el, { y: 0, opacity: 1, duration: 0.8, ease: "back.out(1.2)", scrollTrigger: { trigger: el, start: "top 88%" } });
+        });
+        let lastScroll = 0;
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            const cs = window.scrollY;
+            if (cs > 100 && cs > lastScroll) nav.style.transform = 'translateY(-110%)';
+            else nav.style.transform = 'translateY(0)';
+            lastScroll = cs;
+        });
+    </script>
+</body>
+</html>

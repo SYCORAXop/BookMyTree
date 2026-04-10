@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Book My Tree</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --green: #143620;
+            --leaf: #3A7D44;
+            --mango: #FF6B35;
+            --sun: #FFD60A;
+            --grove: #1B2E1E;
+            --cream: #FFFDF5;
+            --white: #FFFFFF;
+            --text: #333333;
+            --border: #EAEAEA;
+            --trans: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; }
+
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; padding: 20px 5vw; display: flex; justify-content: space-between; align-items: center; background: rgba(253, 251, 247, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); transition: var(--trans); }
+        .logo { font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 900; color: var(--green); text-decoration: none; display: flex; align-items: center; gap: 8px; letter-spacing: -0.02em;}
+        .logo span { background: var(--sun); color: var(--green); padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 800;}
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: var(--trans); }
+        .nav-links a:hover { color: var(--mango); }
+        .btn-join { background: var(--green); color: var(--white) !important; padding: 12px 28px; border-radius: 100px; font-weight: 700; transition: var(--trans); display: inline-block; text-decoration: none;}
+        .btn-join:hover { background: var(--mango); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255, 107, 53, 0.25);}
+
+        .page-header { padding: 160px 5% 60px; text-align: center; max-width: 900px; margin: 0 auto; }
+        .section-tag { display: inline-block; background: var(--sun); color: var(--green); font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 16px; border-radius: 100px; margin-bottom: 24px; }
+        .page-header h1 { font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 20px; color: var(--green); letter-spacing: -0.02em;}
+        .page-header p { font-size: 1.25rem; color: var(--text); font-weight: 500; line-height: 1.6; opacity: 0.8;}
+
+        .hero-image-container { padding: 0 5%; max-width: 1400px; margin: 0 auto 100px; }
+        .hero-image-container img { width: 100%; height: 500px; object-fit: cover; border-radius: 40px; box-shadow: 0 30px 60px rgba(0,0,0,0.1); border: 8px solid var(--white);}
+
+        .story-section { padding: 0 5% 100px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .story-text h2 { font-size: 2.8rem; font-weight: 900; margin-bottom: 20px; line-height: 1.1; color: var(--green); letter-spacing: -0.02em;}
+        .story-text p { font-size: 1.05rem; color: var(--text); line-height: 1.7; margin-bottom: 20px; opacity: 0.8; font-weight: 500;}
+
+        .story-cards { display: grid; gap: 20px; }
+        .info-card { background: var(--white); padding: 35px; border-radius: 28px; border: 2px solid var(--border); transition: var(--trans); }
+        .info-card:hover { transform: translateY(-5px); border-color: var(--mango); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+        .info-card h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 10px; color: var(--green); }
+        .info-card p { font-size: 1rem; color: var(--text); line-height: 1.6; opacity: 0.8; font-weight: 500;}
+
+        /* WHAT MAKES US DIFFERENT */
+        .different-section { background: var(--green); padding: 100px 5%; }
+        .different-inner { max-width: 1200px; margin: 0 auto; }
+        .different-header { text-align: center; margin-bottom: 60px; }
+        .section-tag-dark { display: inline-block; background: rgba(255,214,10,0.2); color: var(--sun); font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 16px; border-radius: 100px; margin-bottom: 20px; }
+        .different-header h2 { font-size: 2.8rem; font-weight: 900; color: var(--white); letter-spacing: -0.02em; }
+        .different-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .diff-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 35px 28px; transition: var(--trans); }
+        .diff-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-5px); }
+        .diff-icon { font-size: 2.2rem; margin-bottom: 18px; display: block; }
+        .diff-card h3 { font-size: 1.15rem; font-weight: 800; color: var(--sun); margin-bottom: 10px; }
+        .diff-card p { font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.6; font-weight: 500; }
+
+        /* CONTACT CTA */
+        .cta-section { padding: 100px 5%; text-align: center; }
+        .cta-section h2 { font-size: 2.5rem; font-weight: 900; color: var(--green); margin-bottom: 16px; letter-spacing: -0.02em; }
+        .cta-section p { font-size: 1.1rem; color: var(--text); opacity: 0.7; font-weight: 500; margin-bottom: 40px; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { display: inline-block; background: var(--green); color: var(--white); padding: 18px 40px; border-radius: 100px; font-family: 'Outfit', sans-serif; font-weight: 800; text-decoration: none; transition: var(--trans); font-size: 1.05rem; }
+        .btn-primary:hover { background: var(--mango); transform: translateY(-3px); }
+        .btn-outline { display: inline-block; background: transparent; color: var(--green); padding: 18px 40px; border-radius: 100px; font-family: 'Outfit', sans-serif; font-weight: 800; text-decoration: none; transition: var(--trans); font-size: 1.05rem; border: 2px solid var(--green); }
+        .btn-outline:hover { background: var(--green); color: white; transform: translateY(-3px); }
+
+        footer { background: var(--green); padding: 80px 5vw 40px; color: var(--white); border-top: 8px solid var(--sun);}
+        .f-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 40px; }
+        .f-brand { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 900; margin-bottom: 20px; display: block;}
+        .f-brand span { color: var(--sun); }
+        .f-desc { font-size: 1.05rem; line-height: 1.6; color: rgba(255,255,255,0.7); font-weight: 500;}
+        .f-ph { font-size: 1.1rem; font-weight: 800; color: var(--mango); margin-top: 20px;}
+        .f-col h5 { font-size: 0.9rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sun); margin-bottom: 24px; }
+        .f-col a { display: block; color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 500; margin-bottom: 16px; transition: var(--trans); }
+        .f-col a:hover { color: var(--white); transform: translateX(5px); }
+        .f-bot { max-width: 1200px; margin: 0 auto; text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.5); font-weight: 500; }
+
+        .anim-up { opacity: 0; transform: translateY(40px); }
+
+        @media (max-width: 900px) {
+            .story-section { grid-template-columns: 1fr; }
+            .different-grid { grid-template-columns: 1fr; }
+            .f-grid { grid-template-columns: 1fr; text-align: center; gap: 40px;}
+            .f-col a:hover { transform: translateY(-3px); }
+            .nav-links { display: none; }
+            .hero-image-container img { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="nav">
+        <a href="index.html" class="logo">Book My <span>Tree</span></a>
+        <div class="nav-links">
+            <a href="plans.html">Plans & Pricing</a>
+            <a href="shop.html">Mango Shop</a>
+            <a href="about.html" style="color: var(--mango);">Our Story</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <a href="pick-your-tree.html" class="btn-join">Reserve 🥭</a>
+    </nav>
+
+    <header class="page-header">
+        <div class="section-tag anim-up">Our Story</div>
+        <h1 class="anim-up">From Valsad to Mumbai.</h1>
+        <p class="anim-up">We are a team rooted in both technology and agriculture, operating a working mango farm in Valsad, Gujarat. Our mission is to connect urban families directly to the soil.</p>
+    </header>
+
+    <div class="hero-image-container anim-up">
+        <img src="https://images.unsplash.com/photo-1600010896089-fdc2420485eb?q=80&w=2000&auto=format&fit=crop" alt="Valsad Orchard">
+    </div>
+
+    <section class="story-section">
+        <div class="story-text anim-up">
+            <h2>Bridging the Gap</h2>
+            <p>Book My Tree was born from a simple idea: what if city families could own a piece of a mango orchard without ever leaving Mumbai?</p>
+            <p>Seeing how disconnected urban households are from where their food comes from, we decided to change the model. Our orchards in Valsad, Gujarat are home to mature, fruit-bearing Alphonso mango trees that have been tended over many years with care, patience, and zero harmful inputs.</p>
+            <p>We invite you to lease your own tree, watch it through the seasons, and receive its harvest at your doorstep in Mumbai.</p>
+        </div>
+        <div class="story-cards">
+            <div class="info-card anim-up">
+                <h3>🌿 Our Farm in Valsad</h3>
+                <p>The Valsad belt of South Gujarat is celebrated for producing some of the finest Alphonso mangoes in India, thanks to its coastal humidity, black cotton soil, and consistent summer heat.</p>
+            </div>
+            <div class="info-card anim-up">
+                <h3>🚚 Serving Mumbai</h3>
+                <p>We deliver exclusively within Mumbai and nearby areas to keep delivery timelines short and maintain peak mango quality — from farm to your door — every single season.</p>
+            </div>
+            <div class="info-card anim-up">
+                <h3>📞 Rinku Shah</h3>
+                <p>Questions about your tree, your booking, or a potential farm visit? Call us at <strong>+91 98339 65651</strong>. We're open 7 days a week, 9 AM to 8 PM.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT MAKES US DIFFERENT -->
+    <section class="different-section">
+        <div class="different-inner">
+            <div class="different-header anim-up">
+                <div class="section-tag-dark">Our Promise</div>
+                <h2>What Makes Us Different</h2>
+            </div>
+            <div class="different-grid">
+                <div class="diff-card anim-up">
+                    <span class="diff-icon">🏷️</span>
+                    <h3>No Wholesale Sourcing</h3>
+                    <p>We do not source mangoes from wholesale markets. Every kilogram that reaches you comes from your specific leased tree — and only your tree.</p>
+                </div>
+                <div class="diff-card anim-up">
+                    <span class="diff-icon">🚫</span>
+                    <h3>Zero Carbide, Always</h3>
+                    <p>No carbide ripening, no artificial preservatives, no cold-storage padding. Our mangoes ripen on the tree, the way they're meant to.</p>
+                </div>
+                <div class="diff-card anim-up">
+                    <span class="diff-icon">📸</span>
+                    <h3>Personalised Updates</h3>
+                    <p>You receive photo and video updates of your specific tree every 10 days through your personal dashboard throughout the season.</p>
+                </div>
+                <div class="diff-card anim-up">
+                    <span class="diff-icon">🚗</span>
+                    <h3>Farm Visits Welcome</h3>
+                    <p>Our farm is open to visits. Come meet your tree in person with 7 days advance notice. We'll have a farm guide ready to walk you through it.</p>
+                </div>
+                <div class="diff-card anim-up">
+                    <span class="diff-icon">🛡️</span>
+                    <h3>Minimum Yield Guarantee</h3>
+                    <p>Every plan comes with a minimum guaranteed yield. If your tree falls short, we back it up with produce from another tree — no questions asked.</p>
+                </div>
+                <div class="diff-card anim-up">
+                    <span class="diff-icon">🌱</span>
+                    <h3>Sustainable Practices</h3>
+                    <p>From pruning to pest management, every decision on our farm is made with the long-term health of the tree — and the land — in mind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section anim-up">
+        <h2>Ready to Own a Piece of the Orchard?</h2>
+        <p>Browse available trees for the 2026 season, or get in touch with any questions.</p>
+        <div class="cta-buttons">
+            <a href="pick-your-tree.html" class="btn-primary">Browse Trees 🥭</a>
+            <a href="contact.html" class="btn-outline">Contact Rinku →</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="f-grid">
+            <div>
+                <span class="f-brand">Book My <span>Tree.</span></span>
+                <p class="f-desc">India's first mango tree adoption platform. Organic orchards in Valsad, Gujarat. Serving Mumbai and nearby regions.</p>
+                <div class="f-ph">📞 +91 98339 65651</div>
+            </div>
+            <div class="f-col">
+                <h5>Explore</h5>
+                <a href="index.html">Home</a>
+                <a href="pick-your-tree.html">The Orchards</a>
+                <a href="plans.html">Plans & Pricing</a>
+                <a href="shop.html">Mango Shop</a>
+                <a href="blog.html">Blog</a>
+            </div>
+            <div class="f-col">
+                <h5>Legal</h5>
+                <a href="policies.html#terms">Terms of Service</a>
+                <a href="policies.html#privacy">Privacy Policy</a>
+                <a href="policies.html#shipping">Shipping Policy</a>
+                <a href="policies.html#refund">Refunds</a>
+            </div>
+            <div class="f-col">
+                <h5>Connect</h5>
+                <a href="about.html">Our Story</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="#">Farm Visits</a>
+                <a href="#">2026 Harvest</a>
+            </div>
+        </div>
+        <div class="f-bot">© 2026 Book My Tree. All Rights Reserved. · Farms in Valsad, Gujarat · Serving Mumbai & Nearby Regions</div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        document.querySelectorAll('.anim-up').forEach(el => {
+            gsap.to(el, { y: 0, opacity: 1, duration: 0.8, ease: "back.out(1.2)", scrollTrigger: { trigger: el, start: "top 85%" } });
+        });
+        let lastScroll = 0;
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.scrollY;
+            if (currentScroll > 100 && currentScroll > lastScroll) { nav.style.transform = 'translateY(-110%)'; }
+            else { nav.style.transform = 'translateY(0)'; }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
